@@ -61,7 +61,7 @@ Food ordering site. React (Vite), TypeScript, Node.js, Express, MongoDB Atlas.
 - 7 REST endpoints for auth, products, orders, reviews and contact
 - JWT login, protected routes, cart saved through to the order
 
-[Live](https://kulfiwala-delta.vercel.app)
+[Live](https://kulfiwala-seven.vercel.app/)
 
 ## Tech
 
