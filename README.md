@@ -16,9 +16,9 @@ Event platform for Manipal University Jaipur, with a web app, an Android app and
 React, TypeScript, React Native (Expo), FastAPI, PostgreSQL, SQLAlchemy, Alembic, Gemini, Docker, GitHub Actions, Razorpay, Sentry. Deployed on Vercel, Render and Neon.
 
 - Three roles: student, club admin, university admin. Everyone signs up as a student; higher roles are only granted, never self selected
-- 22 table PostgreSQL schema with 82 real MUJ clubs across 5 faculties. Covers event proposals and approvals, registrations, attendance, certificates and budgets
+- 23 table PostgreSQL schema with 82 real MUJ clubs across 5 faculties. Covers event proposals and approvals, registrations, attendance, certificates and budgets
 - **Ask CampusConnect**, an AI assistant built with Gemini function calling. It can only call four read only tools (events, clubs, a student's own registrations), so it answers from live data, never sees another student's data, and only gets approved events
-- **QR check-in**: every registration gets a QR ticket; organisers scan it with the phone camera at the door and the attendance count updates live
+- **QR check in**: every registration gets a QR ticket; organisers scan it with the phone camera at the door and the attendance count updates live
 - Razorpay payments for club membership. The server creates the order from the fee stored in the database and verifies the signature before granting membership
 - React Native mobile app on the same API, distributed as an Android APK
 - 131 pytest tests (90% coverage) against a real PostgreSQL database, plus lint, type and migration checks on every push. Production deploys only if all of them pass
@@ -94,7 +94,7 @@ React (Vite), TypeScript, Tailwind CSS, Node.js, Express, MongoDB Atlas.
 ## Education
 
 B.Tech, Computer Science and Engineering (IoT and Intelligent Systems), Manipal University Jaipur
-CGPA 8.23 · Dean's Award for the highest GPA in the program in Semester 6 (9.95) · Dean's List in Semesters 4, 5 and 6 (9.10, 9.24, 9.95)
+CGPA 8.31 · Dean's List in Semesters 4 to 7 · Dean's Award for the highest GPA in the program in Semester 6 (9.95)
 
 ## Contact
 
