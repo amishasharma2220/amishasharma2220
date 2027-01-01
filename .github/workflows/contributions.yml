@@ -1,0 +1,43 @@
+name: Update contribution graph
+
+# Switched off until the repository variable CONTRIBUTIONS_ENABLED is "true".
+on:
+  schedule:
+    - cron: "37 2 * * *" # daily at 02:37 UTC (08:07 in India)
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: contribution-graph
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: vars.CONTRIBUTIONS_ENABLED == 'true' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # needed only to save the updated image
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check the script
+        run: python3 -m unittest discover tests
+
+      - name: Draw the graph
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # temporary built-in token
+        run: python3 scripts/build-contributions.py
+
+      - name: Save the image if it changed
+        run: |
+          if [ -z "$(git status --porcelain -- assets/contribution.svg)" ]; then
+            echo "No change, nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/contribution.svg
+          git commit -m "Update contribution graph"
+          git push
